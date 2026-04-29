@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+
+    <!-- Setup Screen -->
+    <section id="setup-screen" class="screen active">
+      <div class="hero">
+        <div class="logo">⚡</div>
+        <h1>Quiz Generator</h1>
+        <p class="subtitle">Powered by Claude AI</p>
+      </div>
+      <form id="quiz-form" class="card">
+        <div class="field">
+          <label for="topic">Topic</label>
+          <input
+            type="text"
+            id="topic"
+            placeholder="e.g. World History, Python Programming, Marine Biology…"
+            autocomplete="off"
+            required
+          />
+        </div>
+        <div class="field">
+          <label for="count">Number of Questions: <span id="count-display">10</span></label>
+          <input type="range" id="count" min="5" max="20" value="10" />
+          <div class="range-labels"><span>5</span><span>20</span></div>
+        </div>
+        <button type="submit" id="generate-btn" class="btn-primary">
+          <span class="btn-text">Generate Quiz</span>
+          <span class="btn-spinner hidden">Generating…</span>
+        </button>
+        <p id="error-msg" class="error hidden"></p>
+      </form>
+    </section>
+
+    <!-- Quiz Screen -->
+    <section id="quiz-screen" class="screen">
+      <header class="quiz-header">
+        <button id="back-btn" class="btn-ghost">← Back</button>
+        <div class="progress-wrap">
+          <div class="progress-bar"><div id="progress-fill"></div></div>
+          <span id="progress-text">1 / 10</span>
+        </div>
+        <div id="score-badge">Score: 0</div>
+      </header>
+
+      <div class="card question-card">
+        <p id="question-text" class="question-text"></p>
+        <ul id="choices-list" class="choices"></ul>
+        <div id="feedback" class="feedback hidden">
+          <p id="feedback-msg"></p>
+          <p id="explanation"></p>
+        </div>
+        <button id="next-btn" class="btn-primary hidden">Next Question →</button>
+      </div>
+    </section>
+
+    <!-- Results Screen -->
+    <section id="results-screen" class="screen">
+      <div class="card results-card">
+        <div id="result-emoji" class="result-emoji">🎉</div>
+        <h2 id="result-title">Quiz Complete!</h2>
+        <p id="result-score" class="result-score"></p>
+        <p id="result-msg" class="result-msg"></p>
+        <div id="review-list" class="review-list"></div>
+        <div class="results-actions">
+          <button id="retry-btn" class="btn-primary">Try Again</button>
+          <button id="new-quiz-btn" class="btn-ghost">New Topic</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
